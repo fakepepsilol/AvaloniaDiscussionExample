@@ -1,0 +1,50 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        
+        xmlns:views="clr-namespace:AvaloniaApplication1.Views"
+        xmlns:vm="clr-namespace:AvaloniaApplication1.ViewModels"
+        x:DataType="vm:MainViewModel"
+        
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="400"
+        x:Class="AvaloniaApplication1.MainWindow"
+        Width="400"
+        Height="400"
+        RequestedThemeVariant="Light"
+        Title="AvaloniaApplication1">
+    <Window.DataTemplates>
+        <DataTemplate DataType="{x:Type vm:EmptyPageViewModel}">
+            <views:EmptyPage/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ComboBoxPageViewModel}">
+            <views:ComboBoxPage/>
+        </DataTemplate>
+    </Window.DataTemplates>
+    <Grid RowDefinitions="60, 1, *">
+        <Grid Grid.Row="0" ColumnDefinitions="120, 120"
+              VerticalAlignment="Center"
+              HorizontalAlignment="Center">
+            <Button Grid.Column="0"
+                    Margin="20"
+                    Width="100"
+                    Height="40"
+                    Click="EmptyPageButton_OnClick">
+                <TextBlock Text="Empty Page"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Button>
+            <Button Grid.Column="1"
+                    Margin="20"
+                    Width="130"
+                    Height="40"
+                    Click="ComboBoxButton_OnClick">
+                <TextBlock Text="ComboBox Page"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"/>
+            </Button>
+        </Grid>
+        <Border  Grid.Row="1" Height="1" Background="Black" Margin="0 20"/>
+        <ContentControl Grid.Row="2" Content="{Binding CurrentPage}"/>
+    </Grid>
+</Window>
